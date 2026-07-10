@@ -1,0 +1,381 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background:#050816;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.bg-grid{
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+.glass{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.glow{
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:9999px;
+    filter:blur(120px);
+    opacity:.35;
+    animation:float 8s ease-in-out infinite;
+}
+
+.glow1{
+    background:#2563eb;
+    top:-120px;
+    left:-100px;
+}
+
+.glow2{
+    background:#7c3aed;
+    right:-120px;
+    bottom:-100px;
+    animation-delay:3s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(40px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    transition:.35s;
+    box-shadow:0 0 40px rgba(59,130,246,.35);
+}
+
+.activity:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.number{
+    text-shadow:0 0 20px rgba(96,165,250,.6);
+}
+</style>
+
+<div class="relative min-h-screen bg-grid text-white overflow-hidden">
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-10">
+
+        <!-- Navbar -->
+
+        <div class="glass rounded-3xl p-6 mb-10 flex flex-col lg:flex-row justify-between items-center">
+
+            <div>
+
+                <p class="uppercase tracking-[5px] text-blue-400 text-xs">
+                    Welcome Back
+                </p>
+
+                <h1 class="text-4xl font-black mt-2">
+                    {{ user_name }}
+                </h1>
+
+                <p class="text-gray-400 mt-2">
+                    Your futuristic betting dashboard.
+                </p>
+
+            </div>
+
+            <div class="mt-6 lg:mt-0">
+
+                <button
+                class="px-7 py-3 rounded-full
+                bg-gradient-to-r
+                from-blue-600
+                to-violet-600
+                hover:scale-105
+                duration-300
+                font-semibold">
+
+                    Deposit Funds
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Stats -->
+
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+
+            <!-- Projects -->
+
+            <div class="glass rounded-[30px] p-8 card duration-300">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-gray-400">
+                            Projects
+                        </p>
+
+                        <h2 class="number text-5xl font-black mt-3">
+                            {{ projects }}
+                        </h2>
+
+                    </div>
+
+                    <div
+                    class="w-16 h-16 rounded-full
+                    bg-blue-600/30
+                    flex items-center justify-center
+                    text-3xl">
+
+                        📈
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Tasks Done -->
+
+            <div class="glass rounded-[30px] p-8 card duration-300">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-gray-400">
+                            Winning Tickets
+                        </p>
+
+                        <h2 class="number text-5xl font-black mt-3 text-green-400">
+                            {{ tasks_done }}
+                        </h2>
+
+                    </div>
+
+                    <div
+                    class="w-16 h-16 rounded-full
+                    bg-green-500/20
+                    flex items-center justify-center
+                    text-3xl">
+
+                        🏆
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Pending -->
+
+            <div class="glass rounded-[30px] p-8 card duration-300">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-gray-400">
+                            Open Bets
+                        </p>
+
+                        <h2 class="number text-5xl font-black mt-3 text-orange-400">
+                            {{ tasks_pending }}
+                        </h2>
+
+                    </div>
+
+                    <div
+                    class="w-16 h-16 rounded-full
+                    bg-orange-500/20
+                    flex items-center justify-center
+                    text-3xl">
+
+                        🎯
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Main Grid -->
+
+        <div class="grid lg:grid-cols-3 gap-8 mt-10">
+
+            <!-- Activity -->
+
+            <div class="lg:col-span-2 glass rounded-[35px] p-8">
+
+                <div class="flex justify-between items-center">
+
+                    <h2 class="text-2xl font-bold">
+                        Recent Activity
+                    </h2>
+
+                    <span
+                    class="text-xs
+                    bg-blue-500/20
+                    px-4
+                    py-2
+                    rounded-full
+                    text-blue-300">
+
+                        LIVE
+
+                    </span>
+
+                </div>
+
+                <div class="space-y-5 mt-8">
+
+                    {% for activity in recent_activity %}
+
+                    <div
+                    class="activity
+                    glass
+                    rounded-2xl
+                    p-5
+                    duration-300
+                    flex
+                    justify-between
+                    items-center">
+
+                        <div>
+
+                            <p class="font-semibold">
+                                {{ activity }}
+                            </p>
+
+                            <p class="text-gray-500 text-sm mt-1">
+                                Just now
+                            </p>
+
+                        </div>
+
+                        <div
+                        class="w-4
+                        h-4
+                        rounded-full
+                        bg-green-400
+                        animate-pulse">
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+
+            <div class="space-y-8">
+
+                <div class="glass rounded-[35px] p-8">
+
+                    <h2 class="font-bold text-xl mb-6">
+                        Wallet
+                    </h2>
+
+                    <h1 class="text-5xl font-black text-blue-400">
+                        ₦250,000
+                    </h1>
+
+                    <p class="text-gray-400 mt-2">
+                        Available Balance
+                    </p>
+
+                    <button
+                    class="w-full
+                    mt-8
+                    py-4
+                    rounded-2xl
+                    bg-gradient-to-r
+                    from-violet-600
+                    to-blue-600
+                    hover:scale-105
+                    duration-300">
+
+                        Withdraw
+
+                    </button>
+
+                </div>
+
+                <div class="glass rounded-[35px] p-8">
+
+                    <h2 class="font-bold text-xl">
+                        Performance
+                    </h2>
+
+                    <div class="mt-6">
+
+                        <div class="flex justify-between mb-2">
+
+                            <span>
+                                Success Rate
+                            </span>
+
+                            <span>
+                                87%
+                            </span>
+
+                        </div>
+
+                        <div class="w-full h-3 rounded-full bg-gray-800">
+
+                            <div
+                            class="h-3 rounded-full
+                            bg-gradient-to-r
+                            from-blue-500
+                            to-violet-500
+                            w-[87%]">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

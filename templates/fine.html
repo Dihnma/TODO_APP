@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Sphere | Professional Identity Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Minimalist, technical font stack */
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #09090b; /* Zinc 950 */
+            color: #fafafa; /* Zinc 50 */
+        }
+        .tech-pattern {
+            background-image: radial-gradient(#27272a 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen selection:bg-white selection:text-black">
+
+    <!-- ================= HEADER ================= -->
+    <header class="w-full bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-4 h-4 bg-white rounded-sm"></div>
+                    <span class="font-bold text-xl tracking-tight">Status Sphere</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium text-zinc-400">
+                    <a href="#platform" class="hover:text-white transition-colors">Platform</a>
+                    <a href="#verification" class="hover:text-white transition-colors">Verification</a>
+                    <a href="#developers" class="hover:text-white transition-colors">Developers</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex">
+                    <a href="#waitlist" class="bg-white text-black px-4 py-2 text-sm font-semibold rounded-md hover:bg-zinc-200 transition-colors">
+                        Join Waitlist
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+{% block content %}
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative tech-pattern py-24 sm:py-32 lg:pb-40 border-b border-zinc-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    Systems Operational
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6">
+                    Establish trust with <br class="hidden sm:block" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500">cryptographic certainty.</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 mb-10">
+                    The infrastructure for professional identity and reputation verification. Built for a seamless full-stack ecosystem, from rigorous backend schema design to flawless frontend execution.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#developers" class="bg-white text-black px-6 py-3 font-semibold rounded-md hover:bg-zinc-200 transition-colors">
+                        Read the Docs
+                    </a>
+                    <a href="#waitlist" class="bg-transparent border border-zinc-700 text-white px-6 py-3 font-semibold rounded-md hover:bg-zinc-800 transition-colors">
+                        Request Access
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="platform" class="py-20 sm:py-32 bg-[#09090b]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16">
+                    <h2 class="text-3xl font-bold tracking-tight mb-4">Function over form.</h2>
+                    <p class="text-zinc-400 max-w-xl">We stripped away the noise to provide a robust, resilient API that verifies credentials without compromising on speed or security.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="p-6 border border-zinc-800 rounded-lg bg-zinc-900/50 hover:bg-zinc-900 transition-colors">
+                        <div class="w-10 h-10 bg-zinc-800 rounded flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Immutable Reputation</h3>
+                        <p class="text-sm text-zinc-400">Leverage a robust NoSQL schema to ensure user histories remain verifiable, untampered, and scalable.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="p-6 border border-zinc-800 rounded-lg bg-zinc-900/50 hover:bg-zinc-900 transition-colors">
+                        <div class="w-10 h-10 bg-zinc-800 rounded flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">React & Next.js Ready</h3>
+                        <p class="text-sm text-zinc-400">Drop-in hooks and components designed to seamlessly integrate into modern component-driven architectures.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="p-6 border border-zinc-800 rounded-lg bg-zinc-900/50 hover:bg-zinc-900 transition-colors">
+                        <div class="w-10 h-10 bg-zinc-800 rounded flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">High Performance</h3>
+                        <p class="text-sm text-zinc-400">Built to endure heavy processing loads. Reliable as a solid piece of enterprise hardware.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waitlist / Contact Section -->
+        <section id="waitlist" class="py-24 border-t border-zinc-800 bg-zinc-950">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold mb-4">Secure your spot.</h2>
+                <p class="text-zinc-400 mb-8">We are rolling out API keys in batches. Join the waitlist to get early access to our verification endpoints.</p>
+                <form class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <input type="email" placeholder="Enter your work email" class="px-4 py-3 bg-zinc-900 border border-zinc-700 rounded-md text-white focus:outline-none focus:border-white focus:ring-1 focus:ring-white w-full sm:w-auto min-w-[300px]" required>
+                    <button type="submit" class="bg-white text-black px-6 py-3 font-semibold rounded-md hover:bg-zinc-200 transition-colors whitespace-nowrap">
+                        Join the Queue
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+<!--{% endblock %}-->
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-zinc-800 bg-[#09090b] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 bg-white rounded-sm"></div>
+                <span class="font-semibold text-sm tracking-tight">Status Sphere</span>
+            </div>
+            
+            <div class="flex gap-6 text-sm text-zinc-500">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">API Status</a>
+                <a href="#" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <div class="text-sm text-zinc-600">
+                &copy; 2026 Status Sphere. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
