@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile | TaskFlow
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.profile-banner{
+    background:linear-gradient(135deg,#7b2ff7,#b24592,#ff6ec7);
+    height:220px;
+    border-radius:30px;
+    position:relative;
+    margin-bottom:90px;
+}
+
+.avatar{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:70px;
+    position:absolute;
+    left:50%;
+    bottom:-70px;
+    transform:translateX(-50%);
+    border:6px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.profile-card{
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.info-box{
+    background:#f8f5ff;
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:20px;
+}
+
+.stat-card{
+    border-radius:20px;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:linear-gradient(135deg,#7b2ff7,#ff4fa0);
+    color:white;
+    border:none;
+    border-radius:15px;
+    padding:12px 30px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.edit-btn:hover{
+    color:white;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+</style>
+
+<div class="container py-5">
+
+    <div class="profile-banner">
+
+        <div class="avatar">
+            👤
+        </div>
+
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                {{ user.username }}
+            </h2>
+
+            <p class="text-muted">
+                Welcome to your TaskFlow profile ✨
+            </p>
+
+        </div>
+
+
+        {% if created %}
+
+        <div class="alert alert-info rounded-4">
+
+            🎉 Your profile has been created.
+            Tell everyone a little about yourself.
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-success rounded-4">
+
+            💜 Welcome back!
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="info-box">
+
+            <h5>
+                📧 Email
+            </h5>
+
+            <p class="mb-0">
+
+                {{ user.email|default:"No email added" }}
+
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h5>
+                📝 Bio
+            </h5>
+
+            {% if profile.bio %}
+
+                <p class="mb-0">
+
+                    {{ profile.bio }}
+
+                </p>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+
+                    You haven't written a bio yet.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="row mt-4">
+
+            <div class="col-md-4 mb-3">
+
+                <div class="stat-card bg-primary">
+
+                    📋<br>
+
+                    Tasks
+
+                    <h2>{{ request.user.task_set.count }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <div class="stat-card bg-success">
+
+                    ✅<br>
+
+                    Completed
+
+                    <h2>{{ request.user.task_set.filter.completed.count }}</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <div class="stat-card bg-warning text-dark">
+
+                    ⭐<br>
+
+                    Active
+
+                    <h2>{{ request.user.task_set.count }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'edit_profile' %}" class="edit-btn">
+
+                ✏ Edit Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

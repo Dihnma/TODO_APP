@@ -1,37 +1,46 @@
 from django import forms
-from .models import Task
-
+from .models import Task, Profile
+from django.contrib.auth.forms import UserCreationForm
 
 class TaskForm(forms.ModelForm):
     class Meta:
         model = Task
-        fields = ["title", "description", "completed"]
-
+        fields = ['title', 'description', 'completed']
+        
         widgets = {
-            "title": forms.TextInput(
-                attrs={
-                    "class": "w-full mt-2 mb-5 p-3 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500",
-                    "placeholder": "Enter task title",
-                }
-            ),
-
-            "description": forms.Textarea(
-                attrs={
-                    "class": "w-full mt-2 mb-5 p-3 rounded-xl bg-slate-800 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500",
-                    "rows": 5,
-                    "placeholder": "Enter task description",
-                }
-            ),
-
-            "completed": forms.CheckboxInput(
-                attrs={
-                    "class": "h-5 w-5 text-blue-600 rounded focus:ring-blue-500",
-                }
-            ),
+            'title': forms.TextInput(attrs={
+                'class': 'form-control', 
+                'placeholder': 'Enter task title'
+            }),
+            
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Enter task description'
+            }),
+            
+            'completed': forms.CheckboxInput(attrs={
+                'class': 'form-check-input'
+            }),
         }
+        
+class RegisterForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        feilds = UserCreationForm.Meta.fields + ('email', )
 
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ['bio']
+        
+        widgets = {
+            'bio': forms.Textarea(
+                attrs={
+                'rows': 4,
+                'placeholder': 'Tell us about yourself...',
+                'class': 'form-control',
+            })
+        }
         labels = {
-            "title": "Task Title",
-            "description": "Task Description",
-            "completed": "Completed",
+            'bio': 'Your Bio'
         }

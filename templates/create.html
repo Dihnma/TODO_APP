@@ -1,28 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<div class="container">
+{% block title %}
+Create Task | TaskFlow
+{% endblock %}
 
-    <h1>Create Task</h1>
+{% block content %}
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
+<style>
 
-        <button type="submit">Save Task</button>
-    </form>
+.create-page{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#8e2de2,#c471ed,#ff9a9e);
+    border-radius:30px;
+    padding:40px;
+}
 
-    <br>
+.task-card{
+    width:650px;
+    background:#fff;
+    padding:40px;
+    border-radius:45% 55% 50% 50% / 40% 45% 55% 60%;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
 
-    <a href="{% url 'home' %}" class="btn">← Back to Home</a>
+.task-card h1{
+    text-align:center;
+    color:#7b2cbf;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.task-card p{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.task-card input,
+.task-card textarea{
+    border-radius:15px;
+}
+
+.task-card textarea{
+    min-height:150px;
+}
+
+.save-btn{
+    background:#8e2de2;
+    color:#fff;
+    border:none;
+    border-radius:15px;
+    padding:12px 30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#6a11cb;
+}
+
+.back-btn{
+    border-radius:15px;
+    padding:12px 30px;
+}
+
+</style>
+
+<div class="create-page">
+
+    <div class="task-card">
+
+        <h1>💜 Create Task</h1>
+
+        <p>
+            Add something amazing to accomplish today.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Title
+                </label>
+
+                {{ form.title }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Description
+                </label>
+
+                {{ form.description }}
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                {{ form.completed }}
+
+                <label class="form-check-label ms-2">
+                    Completed
+                </label>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                <button type="submit" class="save-btn">
+
+                    ✨ Save Task
+
+                </button>
+
+                <a href="{% url 'home' %}" class="btn btn-secondary back-btn">
+
+                    ← Back
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
-</body>
-</html>
+{% endblock %}

@@ -1,16 +1,17 @@
-from django.urls import path 
-from .import views
+from django.urls import path
+from . import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    # path('about/', views.about, name='about'),
-    # path('fine/', views.fine, name='fine'),
-    # path('dashboard/', views.dashboard, name='dashboard')
-    path('', views.home, name='home'),
-    path('create/', views.create_task, name='create_task'),
-    path("view/<int:pk>/", views.view_task, name="view_task"),
-    path("update/<int:pk>/", views.update_task, name="update_task"),
-    path("delete/<int:pk>/", views.delete_task, name="delete_task"),
-    
-]
+    path("", views.home, name="home"),
 
+    path("create/", views.create, name="create_task"),
+    path("update/<int:id>/", views.update, name="update_task"),
+    path("delete/<int:id>/", views.delete, name="delete_task"),
+
+    path("register/", views.register_view, name="register_view"),
+    path("login/", views.login_view, name="login_view"),
+    path("logout/", views.logout_view, name="logout_view"),
+
+    path("profile/", views.profile_view, name="profile_view"),
+    path("edit_profile/", views.edit_profile_view, name="edit_profile"),
+]

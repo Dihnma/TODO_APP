@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit-profile page</title>
+</head>
+<body>
+    <div class="max-w-2xl mx-auto px-4 py-10">
+  
+  
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Edit Bio</h1>
+    <p class="text-gray-600 mt-1">Update your profile information below.</p>
+  </div>
+
+  <!-- Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Form Card -->
+  <div class="bg-white shadow-sm ring-1 ring-gray-900/5 rounded-xl p-6">
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+      
+      <!-- Bio Field -->
+      <div>
+        <label for="{{ form.bio.id_for_label }}" class="block text-sm font-medium text-gray-900 mb-2">
+          {{ form.bio.label }}
+        </label>
+        <textarea 
+          name="{{ form.bio.name }}"
+          id="{{ form.bio.id_for_label }}"
+          rows="5"
+          placeholder="Tell us about yourself..."
+          class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+        >{{ form.bio.value|default:'' }}</textarea>
+        
+        {% if form.bio.errors %}
+          <p class="mt-2 text-sm text-red-600">
+            {{ form.bio.errors.0 }}
+          </p>
+        {% endif %}
+        <p class="mt-2 text-sm text-gray-500">
+          Write a short description about yourself. This will be public.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-x-4 pt-2">
+        <button 
+          type="submit" 
+          class="rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition"
+        >
+          Save Changes
+        </button>
+        
+        <a 
+          href="{% url 'profile' %}" 
+          class="text-sm font-semibold text-gray-900 hover:text-gray-700"
+        >
+          Cancel
+        </a>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+</body>
+</html>

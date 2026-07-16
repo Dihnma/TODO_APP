@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | TaskFlow
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#ff9966,#ff5e62);
+}
+
+.login-wrapper{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-card{
+    width:420px;
+    background:white;
+    border:none;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+.login-icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:#fff0e5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+}
+
+.login-card h2{
+    font-weight:700;
+    margin-top:20px;
+    color:#ff6b35;
+}
+
+.login-card p{
+    color:#777;
+}
+
+.form-control{
+    border-radius:15px;
+    padding:12px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 0 .2rem rgba(255,107,53,.25);
+    border-color:#ff6b35;
+}
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(90deg,#ff7b54,#ff416c);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(255,65,108,.35);
+}
+
+.register-link{
+    text-decoration:none;
+    color:#ff416c;
+    font-weight:bold;
+}
+
+.register-link:hover{
+    color:#ff6b35;
+}
+
+</style>
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="text-center">
+
+            <div class="login-icon">
+                🌸
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p>
+                Login to continue organizing your beautiful day.
+            </p>
+
+        </div>
+
+        {% if form.errors %}
+
+        <div class="alert alert-danger mt-3">
+
+            Invalid username or password.
+
+        </div>
+
+        {% endif %}
+
+        <form method="POST" class="mt-4">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Username
+                </label>
+
+                {{ form.username }}
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Password
+                </label>
+
+                {{ form.password }}
+
+            </div>
+
+            <button type="submit" class="login-btn">
+
+                💖 Login
+
+            </button>
+
+        </form>
+
+        <hr class="my-4">
+
+        <p class="text-center mb-0">
+
+            New here?
+
+            <a href="{% url 'register_view' %}" class="register-link">
+
+                Create an account
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
